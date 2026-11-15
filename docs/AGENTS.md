@@ -1,6 +1,6 @@
 # AGENTS.md — Read This First
 
-> Working title: **Purr Request** (a to-do app for developers who love cats). The name is a placeholder; rename freely.
+> App name: **DayOne** (renamed from the working title "Purr Request", D-031). A to-do app for developers who love cats.
 
 Every agent on this project reads this file before touching code. It explains what we're building, which doc owns which decision, and the rules everyone follows.
 
@@ -24,7 +24,7 @@ A private to-do app for exactly **two people** (User A — he, User B — she). 
 | A8  | Partner view shows **everything read-only**, including notes. The "boop" reaction is **deferred**.                                                                                |
 | A9  | Wallpapers: **one shared set**, **fixed-hour slots**. Use placeholder loops until real media arrives.                                                                             |
 | A10 | Mascots are **SVG + CSS/Motion first**; Lottie may replace them later (D-008).                                                                                                    |
-| A11 | Hosting: **smallest paid always-on API instance**, host's default URL; app name **Purr Request**.                                                                                 |
+| A11 | Hosting: **smallest paid always-on API instance**, host's default URL; app name **DayOne** (D-031).                                                                               |
 
 ## 3. Document map & read order
 

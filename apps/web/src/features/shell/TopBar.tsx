@@ -21,7 +21,7 @@ export function TopBar({ me }: { me: Me }) {
     <header className="flex items-center gap-3 px-4 pt-[max(env(safe-area-inset-top),12px)] pb-2 md:px-6 md:pt-4">
       <div className="flex shrink-0 items-center gap-2 font-mono text-[13px] text-text">
         <PawIcon size={16} className="text-paw" />
-        <span className="hidden lg:inline">purr request</span>
+        <span className="hidden lg:inline">DayOne</span>
       </div>
       <h1 className="line-clamp-2 min-w-0 flex-1 text-left font-display text-[16px] leading-5 md:truncate md:text-center md:leading-7 font-semibold text-text md:text-[22px] lg:text-[28px] lg:leading-[34px]">
         <MorphText text={greeting(slot, me.displayName)} />

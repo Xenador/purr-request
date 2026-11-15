@@ -91,9 +91,9 @@ export function LoginScreen() {
 
   return (
     <main className="relative z-30 flex h-full flex-col items-center justify-center overflow-y-auto px-4 py-10">
-      <h1 className="sr-only">purr request — log in</h1>
+      <h1 className="sr-only">DayOne — log in</h1>
       <p className="mb-2 font-mono text-[13px] tracking-wide text-muted" aria-hidden="true">
-        <span className="text-accent">🐾</span> purr request
+        <span className="text-accent">🐾</span> DayOne
       </p>
       <p className="mb-8 text-center font-display text-[22px] leading-7 font-semibold text-text md:text-[28px] md:leading-[34px]">
         {picked

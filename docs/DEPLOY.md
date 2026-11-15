@@ -1,4 +1,4 @@
-# Deploying Purr Request
+# Deploying DayOne
 
 **Shape:** one always-on **Render** web service (Singapore) runs the API _and_ serves the built web app from the same origin, plus a free **MongoDB Atlas M0** cluster (Mumbai). One origin means a first-party cookie, no CORS, and SSE works without a proxy (architecture.md §1). Wallpapers and sounds ship inside the web build.
 
@@ -13,7 +13,7 @@
 
 ## 1. MongoDB Atlas (free M0)
 
-1. Sign up at **cloud.mongodb.com** and create a project (e.g. `purr-request`).
+1. Sign up at **cloud.mongodb.com** and create a project (e.g. `dayone`).
 2. **Create a cluster → M0 (Free)** · Provider **AWS** · Region **Mumbai (ap-south-1)** · Name `purr`.
 3. **Database Access → Add New Database User**
    - Authentication: Password · Username `purr-app` · **Autogenerate a strong password** (copy it).

@@ -1,4 +1,4 @@
-# 🐾 purr request
+# 🐾 DayOne
 
 A private to-do app for two developers and their cats: per-user themes (Void / Mochi), a read-only peek at your partner's desk, time-of-day live wallpapers and an optimistic UI that only ever loads at login.
 

@@ -35,7 +35,7 @@ z-0   Live wallpaper (video) → poster → gradient fallback
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│  🐾 purr request        good evening, {name}.             ⌘K   ◐ theme │  top bar (transparent, text on scrim)
+│  🐾 DayOne              good evening, {name}.             ⌘K   ◐ theme │  top bar (transparent, text on scrim)
 ├──────┬───────────────────────────────────────────────────────────────┤
 │ ◉ Mine│        ┌────────────────────────────────────────┐            │
 │ ○ Theirs       │ ~/tasks $ meow add "▌"                   │  quick-add │
