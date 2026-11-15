@@ -1,0 +1,49 @@
+/* Theme "Mochi" — calico cat in a pastel IDE (design.md §4.2).
+   Three pinks (D-022): #C93368 text + filled buttons, #E0457A large text / borders /
+   focus ring, #FF7FA8 decorative only. Muted text etc. tuned for AA (D-010). */
+[data-theme='mochi'] {
+  color-scheme: light;
+  /* 0.95 in every slot: the text pink #C93368 needs it over the real wallpapers (D-023, Q13). */
+  --c-glass: rgba(255, 247, 251, 0.95);
+  --c-glass-solid: rgba(255, 247, 251, 0.96);
+  --c-glass-border: rgba(255, 255, 255, 0.55);
+  --c-surface: #fff7fb;
+  --c-text: #2b2140;
+  --c-text-muted: #5b5175;
+  --c-accent: #c93368; /* normal text + filled buttons (white label 5.05:1) */
+  --c-accent-ui: #e0457a; /* large text, borders, focus ring (≥ 3:1) */
+  --c-on-accent: #ffffff;
+  --c-accent-2: #6d4fd8;
+  --c-mint: #137363;
+  --c-warn: #96500f;
+  --c-danger: #c0304d;
+  --c-glow: 0 0 24px rgba(255, 127, 168, 0.45);
+  --c-chip: rgba(255, 255, 255, 0.6); /* white pill: lightens, so dark chip text keeps contrast */
+  --c-hover: rgba(43, 33, 64, 0.05);
+  --c-scrim: 255, 240, 246;
+  --c-fallback-a: #ffd9e6;
+  --c-fallback-b: #d9ccff;
+  --c-paw: #ff7fa8; /* decorative only: glow, paw, particles */
+  --font-display: 'Fredoka', ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Nunito', ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Victor Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --radius-card: 18px;
+  --tint: transparent;
+  --tint-opacity: 0;
+}
+
+[data-slot='morning'] [data-theme='mochi'],
+[data-slot='morning'][data-theme='mochi'] {
+  --tint: #ffc9a8;
+  --tint-opacity: 0.08;
+}
+[data-slot='evening'] [data-theme='mochi'],
+[data-slot='evening'][data-theme='mochi'] {
+  --tint: #ff8fb1;
+  --tint-opacity: 0.08;
+}
+[data-slot='night'] [data-theme='mochi'],
+[data-slot='night'][data-theme='mochi'] {
+  --tint: #4b3f8f;
+  --tint-opacity: 0.1;
+}

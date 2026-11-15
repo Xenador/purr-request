@@ -1,0 +1,54 @@
+/* Theme "Void" — black cat in a midnight terminal (design.md §4.1).
+   Glass alpha is raised in bright slots so meta text passes AA (D-010). */
+[data-theme='void'] {
+  color-scheme: dark;
+  --c-glass: rgba(10, 12, 20, 0.72);
+  --c-glass-solid: rgba(10, 12, 20, 0.94);
+  --c-glass-border: rgba(255, 255, 255, 0.08);
+  --c-surface: #0e111a;
+  --c-text: #e6edf3;
+  --c-text-muted: #a7b0ba;
+  --c-accent: #7cffb2;
+  --c-accent-ui: #7cffb2; /* focus ring, borders, large text */
+  --c-paw: #7cffb2; /* decorative only */
+  --c-on-accent: #06140c;
+  --c-accent-2: #9cc0ff;
+  --c-mint: #7cffb2;
+  --c-warn: #ffb86c;
+  --c-danger: #ff8a9a;
+  --c-glow: 0 0 24px rgba(124, 255, 178, 0.35);
+  --c-chip: rgba(0, 0, 0, 0.22); /* inset pill: darkens, so light chip text keeps contrast */
+  --c-hover: rgba(255, 255, 255, 0.05);
+  --c-scrim: 6, 8, 14;
+  --c-fallback-a: #141a2e;
+  --c-fallback-b: #05060b;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --radius-card: 10px;
+  --tint: transparent;
+  --tint-opacity: 0;
+}
+
+[data-slot='morning'] [data-theme='void'],
+[data-slot='morning'][data-theme='void'] {
+  --tint: #ffd27a;
+  --tint-opacity: 0.06;
+  --c-glass: rgba(10, 12, 20, 0.74);
+}
+[data-slot='afternoon'] [data-theme='void'],
+[data-slot='afternoon'][data-theme='void'] {
+  --c-glass: rgba(10, 12, 20, 0.76);
+}
+[data-slot='evening'] [data-theme='void'],
+[data-slot='evening'][data-theme='void'] {
+  --tint: #ff9f5a;
+  --tint-opacity: 0.08;
+  --c-glass: rgba(10, 12, 20, 0.68);
+}
+[data-slot='night'] [data-theme='void'],
+[data-slot='night'][data-theme='void'] {
+  --tint: #3b3f9e;
+  --tint-opacity: 0.12;
+  --c-glass: rgba(10, 12, 20, 0.62);
+}

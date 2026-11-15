@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "sets": {
+    "default": {
+      "morning": {
+        "sources": [
+          {
+            "src": "default/morning/720.22b2cc75.webm",
+            "type": "video/webm",
+            "width": 1280
+          },
+          {
+            "src": "default/morning/720.fb3ac9ae.mp4",
+            "type": "video/mp4",
+            "width": 1280
+          }
+        ],
+        "poster": {
+          "avif": "default/morning/poster-720.abd94e5d.avif",
+          "jpg": "default/morning/poster-720.bcd26dde.jpg"
+        },
+        "dominantColor": "#B99C83",
+        "luminance": 0.408,
+        "scrimOpacity": 0.25
+      },
+      "afternoon": {
+        "sources": [
+          {
+            "src": "default/afternoon/720.248859a7.webm",
+            "type": "video/webm",
+            "width": 1280
+          },
+          {
+            "src": "default/afternoon/720.020bc59a.mp4",
+            "type": "video/mp4",
+            "width": 1280
+          }
+        ],
+        "poster": {
+          "avif": "default/afternoon/poster-720.179439cf.avif",
+          "jpg": "default/afternoon/poster-720.d23b80f3.jpg"
+        },
+        "dominantColor": "#988C94",
+        "luminance": 0.309,
+        "scrimOpacity": 0.3
+      },
+      "evening": {
+        "sources": [
+          {
+            "src": "default/evening/720.48597c3e.webm",
+            "type": "video/webm",
+            "width": 1280
+          },
+          {
+            "src": "default/evening/720.97fa1b36.mp4",
+            "type": "video/mp4",
+            "width": 1280
+          }
+        ],
+        "poster": {
+          "avif": "default/evening/poster-720.443181d3.avif",
+          "jpg": "default/evening/poster-720.4d8f5e33.jpg"
+        },
+        "dominantColor": "#9E633C",
+        "luminance": 0.203,
+        "scrimOpacity": 0.35
+      },
+      "night": {
+        "sources": [
+          {
+            "src": "default/night/720.c13d0faa.webm",
+            "type": "video/webm",
+            "width": 1280
+          },
+          {
+            "src": "default/night/720.be203683.mp4",
+            "type": "video/mp4",
+            "width": 1280
+          }
+        ],
+        "poster": {
+          "avif": "default/night/poster-720.fb2a8837.avif",
+          "jpg": "default/night/poster-720.d4565e07.jpg"
+        },
+        "dominantColor": "#3F4149",
+        "luminance": 0.067,
+        "scrimOpacity": 0.42
+      }
+    }
+  }
+}

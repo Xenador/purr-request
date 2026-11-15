@@ -1,0 +1,51 @@
+{
+  "name": "@purr/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "tsx watch --conditions=development --env-file-if-exists=../../.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=../../.env dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --coverage",
+    "seed:users": "tsx --conditions=development --env-file-if-exists=../../.env src/scripts/seed-users.ts",
+    "argon2:bench": "tsx --conditions=development src/scripts/argon2-bench.ts"
+  },
+  "dependencies": {
+    "@purr/shared": "workspace:*",
+    "argon2": "^0.45.2",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.4",
+    "helmet": "^8.3.0",
+    "jose": "^6.2.17",
+    "mongoose": "^9.12.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.8.0",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^6.0.3",
+    "@vitest/coverage-v8": "^5.1.0",
+    "mongodb-memory-server": "^11.3.0",
+    "pino-pretty": "^13.0.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "uuid": "^14.0.3",
+    "vitest": "^5.1.0"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "downloadDir": "../../node_modules/.cache/mongodb-memory-server"
+    }
+  }
+}

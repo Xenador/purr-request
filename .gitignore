@@ -1,0 +1,14 @@
+node_modules
+dist
+.data
+coverage
+*.log
+.env
+.env.*
+!.env.example
+playwright-report
+test-results
+.vite
+
+# Product-owner source media (encoded outputs live in apps/web/public/wallpapers)
+wallpapers-src/

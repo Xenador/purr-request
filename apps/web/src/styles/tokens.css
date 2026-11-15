@@ -1,0 +1,27 @@
+/* Shared design tokens (design.md §4.3). Theme tokens live in themes/*.css. */
+:root {
+  --blur-glass: 20px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-chip: 999px;
+  --shadow-card: 0 1px 0 var(--c-glass-border) inset, 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-lift: 0 16px 40px rgba(0, 0, 0, 0.28);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+
+  /* motion (mirrors src/motion/tokens.ts for CSS-only animations) */
+  --dur-instant: 90ms;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+  --dur-scenic: 800ms;
+  --dur-wallpaper: 2000ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}

@@ -1,0 +1,321 @@
+/* Mascots (design.md §8, D-008): layered SVG animated with CSS (transform/opacity only). */
+.mascot {
+  --m-fur: #161a28;
+  --m-fur-2: #232839;
+  --m-inner-ear: #3a3550;
+  --m-eye: #7cffb2;
+  --m-pupil: #05070c;
+  --m-nose: #ff8fb1;
+  --m-line: #05070c;
+  --m-whisker: rgba(230, 237, 243, 0.45);
+  --m-patch-a: transparent;
+  --m-patch-b: transparent;
+  --m-blush: transparent;
+  overflow: visible;
+  display: block;
+}
+.mascot[data-kind='mochi'] {
+  --m-fur: #fff4ea;
+  --m-fur-2: #f3e3d6;
+  --m-inner-ear: #ffc4d6;
+  --m-eye: #3a2e3f;
+  --m-pupil: #3a2e3f;
+  --m-nose: #ff7fa8;
+  --m-line: #3a2e3f;
+  --m-whisker: rgba(58, 46, 63, 0.35);
+  --m-patch-a: #f5a25d;
+  --m-patch-b: #3a2e3f;
+  --m-blush: rgba(255, 127, 168, 0.45);
+}
+.mascot .m-fur {
+  fill: var(--m-fur);
+}
+.mascot .m-fur-2 {
+  fill: var(--m-fur-2);
+}
+.mascot .m-inner-ear {
+  fill: var(--m-inner-ear);
+}
+.mascot .m-eye {
+  fill: var(--m-eye);
+}
+.mascot .m-pupil {
+  fill: var(--m-pupil);
+}
+.mascot .m-shine {
+  fill: #ffffff;
+  opacity: 0.85;
+}
+.mascot .m-nose {
+  fill: var(--m-nose);
+}
+.mascot .m-stroke {
+  fill: none;
+  stroke: var(--m-line);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mascot .m-tail-stroke {
+  fill: none;
+  stroke: var(--m-fur);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.mascot .m-whisker {
+  stroke: var(--m-whisker);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.mascot .m-patch-a {
+  fill: var(--m-patch-a);
+}
+.mascot .m-patch-b {
+  fill: var(--m-patch-b);
+}
+.mascot .m-blush {
+  fill: var(--m-blush);
+}
+.mascot[data-kind='byte'] .m-eye {
+  filter: drop-shadow(0 0 3px rgba(124, 255, 178, 0.8));
+}
+.mascot .m-zzz {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--c-text);
+  opacity: 0;
+}
+
+.mascot g,
+.mascot ellipse,
+.mascot path {
+  transform-box: fill-box;
+}
+.mascot .m-head {
+  transform-origin: 50% 90%;
+}
+.mascot .m-body {
+  transform-origin: 50% 100%;
+}
+.mascot .m-ear-l {
+  transform-origin: 80% 100%;
+}
+.mascot .m-ear-r {
+  transform-origin: 20% 100%;
+}
+.mascot .m-eyes {
+  transform-origin: 50% 50%;
+}
+.mascot .m-tail {
+  transform-origin: 0% 100%;
+}
+.mascot .m-paw-l,
+.mascot .m-paw-r {
+  transform-origin: 50% 100%;
+}
+.mascot .m-all {
+  transform-origin: 50% 100%;
+}
+.mascot .m-eyes-happy,
+.mascot .m-eyes-closed {
+  opacity: 0;
+}
+.mascot g {
+  transition:
+    transform 240ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---- states (motion allowed) ---- */
+:root:not([data-motion='reduced']) .mascot[data-state='idle'] .m-body {
+  animation: m-breathe 3.2s ease-in-out infinite;
+}
+:root:not([data-motion='reduced']) .mascot[data-state='idle'] .m-eyes {
+  animation: m-blink 5s infinite;
+}
+:root:not([data-motion='reduced']) .mascot[data-kind='byte'][data-state='idle'] .m-tail {
+  animation: m-tail 2.8s ease-in-out infinite;
+}
+:root:not([data-motion='reduced']) .mascot[data-kind='byte'][data-state='idle'] .m-ear-r {
+  animation: m-twitch 7s infinite;
+}
+:root:not([data-motion='reduced']) .mascot[data-kind='mochi'][data-state='idle'] .m-paw-l {
+  animation: m-knead 1.2s ease-in-out infinite;
+}
+:root:not([data-motion='reduced']) .mascot[data-kind='mochi'][data-state='idle'] .m-paw-r {
+  animation: m-knead 1.2s ease-in-out 0.6s infinite;
+}
+
+.mascot[data-state='perk'] .m-ear-l,
+.mascot[data-state='perk'] .m-ear-r {
+  transform: translateY(-3px) scale(1.12);
+}
+:root:not([data-motion='reduced']) .mascot[data-state='perk'] .m-head {
+  animation: m-pop 400ms cubic-bezier(0.3, 0, 0, 1);
+}
+
+.mascot[data-state='happy'] .m-eyes,
+.mascot[data-state='celebrate'] .m-eyes {
+  opacity: 0;
+}
+.mascot[data-state='happy'] .m-eyes-happy,
+.mascot[data-state='celebrate'] .m-eyes-happy {
+  opacity: 1;
+}
+:root:not([data-motion='reduced']) .mascot[data-state='happy'] .m-head {
+  animation: m-wiggle 900ms ease-in-out;
+}
+
+.mascot[data-state='hiss'] .m-ear-l {
+  transform: rotate(-38deg) translateY(4px);
+}
+.mascot[data-state='hiss'] .m-ear-r {
+  transform: rotate(38deg) translateY(4px);
+}
+:root:not([data-motion='reduced']) .mascot[data-state='hiss'] .m-all {
+  animation: m-hiss 300ms ease-in-out;
+}
+
+:root:not([data-motion='reduced']) .mascot[data-state='swat'] .m-paw-r {
+  animation: m-swat 450ms cubic-bezier(0.3, 0, 0, 1);
+}
+
+.mascot[data-state='sleep'] .m-eyes {
+  opacity: 0;
+}
+.mascot[data-state='sleep'] .m-eyes-closed {
+  opacity: 1;
+}
+.mascot[data-state='sleep'] .m-head {
+  transform: translateY(7px) rotate(-6deg);
+}
+.mascot[data-state='sleep'] .m-ear-l,
+.mascot[data-state='sleep'] .m-ear-r {
+  transform: translateY(2px) scale(0.92);
+}
+.mascot[data-state='sleep'] .m-zzz {
+  opacity: 0.8;
+}
+:root:not([data-motion='reduced']) .mascot[data-state='sleep'] .m-zzz {
+  animation: m-zzz 2.6s ease-in-out infinite;
+}
+:root:not([data-motion='reduced']) .mascot[data-state='sleep'] .m-body {
+  animation: m-breathe 4.5s ease-in-out infinite;
+}
+
+:root:not([data-motion='reduced']) .mascot[data-state='wake'] .m-all {
+  animation: m-stretch 700ms cubic-bezier(0.3, 0, 0, 1);
+}
+:root:not([data-motion='reduced']) .mascot[data-state='jump'] .m-all {
+  animation: m-jump 800ms cubic-bezier(0.3, 0, 0, 1);
+}
+:root:not([data-motion='reduced']) .mascot[data-state='celebrate'] .m-all {
+  animation: m-jump 750ms cubic-bezier(0.3, 0, 0, 1) 2;
+}
+:root:not([data-motion='reduced']) .mascot[data-state='loading'] .m-tail {
+  animation: m-tail 0.9s ease-in-out infinite;
+}
+:root:not([data-motion='reduced']) .mascot[data-state='loading'] .m-paw-l {
+  animation: m-knead 0.6s ease-in-out infinite;
+}
+:root:not([data-motion='reduced']) .mascot[data-state='loading'] .m-paw-r {
+  animation: m-knead 0.6s ease-in-out 0.3s infinite;
+}
+:root:not([data-motion='reduced']) .mascot-lift:hover .m-head {
+  transform: translateY(-4px) rotate(-4deg);
+}
+
+@keyframes m-breathe {
+  50% {
+    transform: scale(1.03, 1.035);
+  }
+}
+@keyframes m-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes m-tail {
+  50% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes m-twitch {
+  0%,
+  90%,
+  100% {
+    transform: rotate(0);
+  }
+  93% {
+    transform: rotate(14deg);
+  }
+  96% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes m-knead {
+  50% {
+    transform: translateY(-3px) scaleY(0.9);
+  }
+}
+@keyframes m-pop {
+  40% {
+    transform: translateY(-4px) scale(1.04);
+  }
+}
+@keyframes m-wiggle {
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes m-hiss {
+  25%,
+  75% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+@keyframes m-swat {
+  40% {
+    transform: translate(10px, -22px) rotate(-30deg);
+  }
+}
+@keyframes m-zzz {
+  0% {
+    transform: translate(0, 4px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(6px, -14px);
+    opacity: 0;
+  }
+}
+@keyframes m-stretch {
+  40% {
+    transform: scale(1.12, 0.86);
+  }
+  70% {
+    transform: scale(0.96, 1.06);
+  }
+}
+@keyframes m-jump {
+  35% {
+    transform: translateY(-18px) scale(0.96, 1.06);
+  }
+  70% {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+}

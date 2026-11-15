@@ -1,0 +1,386 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './themes/void.css';
+@import './themes/mochi.css';
+@import './mascot.css';
+@import './wallpaper.css';
+
+/* Theme tokens exposed as Tailwind colors: bg-glass, text-muted, border-accent… */
+@theme inline {
+  --color-glass: var(--c-glass);
+  --color-glass-solid: var(--c-glass-solid);
+  --color-glass-border: var(--c-glass-border);
+  --color-surface: var(--c-surface);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-text-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-ui: var(--c-accent-ui);
+  --color-paw: var(--c-paw);
+  --color-on-accent: var(--c-on-accent);
+  --color-accent-2: var(--c-accent-2);
+  --color-mint: var(--c-mint);
+  --color-warn: var(--c-warn);
+  --color-danger: var(--c-danger);
+  --color-chip: var(--c-chip);
+  --color-hover: var(--c-hover);
+  --breakpoint-sm: 360px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-2xl: 1920px;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+@utility font-body {
+  font-family: var(--font-body);
+}
+@utility rounded-card {
+  border-radius: var(--radius-card);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--c-surface);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--c-text);
+    background: var(--c-surface);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent-ui);
+    outline-offset: 2px;
+    box-shadow: var(--c-glow);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--c-accent) 35%, transparent);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+}
+
+@layer components {
+  /* Glass panel (design.md §4.3) */
+  .glass {
+    position: relative;
+    background: var(--c-glass);
+    border: 1px solid var(--c-glass-border);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+    backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+    box-shadow: var(--shadow-card);
+  }
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: var(--noise);
+    opacity: 0.03;
+    pointer-events: none;
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      background: var(--c-glass-solid);
+    }
+  }
+
+  .press {
+    transition: transform var(--dur-instant) var(--ease-standard);
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    padding: 2px 8px;
+    border-radius: var(--radius-chip);
+    background: var(--c-chip);
+    white-space: nowrap;
+  }
+  [data-theme='mochi'] .chip-tag {
+    font-style: italic;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--c-text-muted);
+  }
+
+  /* Task card + cat ears (design.md §6.3) */
+  .task-card {
+    position: relative;
+    border-radius: var(--radius-card);
+    transition:
+      box-shadow var(--dur-fast) var(--ease-standard),
+      background-color var(--dur-fast) var(--ease-standard),
+      translate var(--dur-fast) var(--ease-standard);
+  }
+  .task-card[data-interactive='true']:hover,
+  .task-card[data-interactive='true']:focus-within {
+    box-shadow: var(--shadow-lift);
+    background: var(--c-hover);
+  }
+  :root:not([data-motion='reduced']) .task-card[data-interactive='true']:hover,
+  :root:not([data-motion='reduced']) .task-card[data-interactive='true']:focus-within {
+    translate: 0 -2px;
+  }
+  .cat-ears {
+    position: absolute;
+    top: -9px;
+    left: 22px;
+    display: flex;
+    gap: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 120ms var(--ease-standard),
+      transform 120ms var(--ease-standard);
+  }
+  .cat-ears span {
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 10px solid var(--c-paw);
+    filter: drop-shadow(0 -1px 0 var(--c-glass-border));
+  }
+  .task-card[data-interactive='true']:hover .cat-ears,
+  .task-card[data-interactive='true']:focus-within .cat-ears {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  :root[data-motion='reduced'] .cat-ears {
+    transition: none;
+    transform: none;
+  }
+
+  .strike {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 55%;
+    background-size: 0% 1.5px;
+    transition: background-size 300ms var(--ease-standard);
+  }
+  .strike[data-on='true'] {
+    background-size: 100% 1.5px;
+  }
+
+  .pending-dot {
+    animation: pending-pulse 1.4s var(--ease-standard) infinite;
+  }
+  @keyframes pending-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .shake {
+    animation: shake 300ms var(--ease-standard);
+  }
+  :root[data-motion='reduced'] .shake {
+    animation: none;
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    16%,
+    50%,
+    83% {
+      transform: translateX(-6px);
+    }
+    33%,
+    66% {
+      transform: translateX(6px);
+    }
+  }
+
+  .flash-danger {
+    animation: flash-danger 200ms var(--ease-standard);
+  }
+  @keyframes flash-danger {
+    50% {
+      box-shadow: 0 0 0 2px var(--c-danger);
+    }
+  }
+
+  .partner-glow {
+    animation: partner-glow 1.6s var(--ease-standard);
+  }
+  @keyframes partner-glow {
+    0% {
+      box-shadow:
+        0 0 0 1px var(--c-accent-ui),
+        var(--c-glow);
+    }
+    100% {
+      box-shadow: var(--shadow-card);
+    }
+  }
+
+  .caret-blink {
+    animation: caret 1.06s steps(1) infinite;
+  }
+  :root[data-motion='reduced'] .caret-blink {
+    animation: none;
+  }
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Quick-add caret: block-shaped where supported (design.md §4.1). */
+  .term-input {
+    caret-color: var(--c-accent-ui);
+    caret-shape: block;
+  }
+
+  .scroll-area {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--c-text-muted) 40%, transparent) transparent;
+  }
+
+  .sr-only-focusable:not(:focus):not(:active) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Login screen motion, CSS-only so the login bundle doesn't ship Motion (D-024). */
+.login-cat {
+  transition:
+    opacity 240ms var(--ease-exit),
+    transform 240ms var(--ease-exit);
+}
+.login-cats-picked .login-cat-away {
+  position: absolute;
+  opacity: 0;
+  transform: translateX(80px) scale(0.9);
+  pointer-events: none;
+}
+.login-cats {
+  position: relative;
+}
+.rise-in {
+  animation: rise-in var(--dur-slow) var(--ease-emphasized) both;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+:root[data-motion='reduced'] .login-cat {
+  transition: opacity 150ms;
+}
+:root[data-motion='reduced'] .login-cats-picked .login-cat-away {
+  transform: none;
+}
+:root[data-motion='reduced'] .rise-in {
+  animation: fade-in 150ms both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* View transitions: theme reveal + login → app mascot morph (design.md §7.3). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+}
+html[data-vt='reveal']::view-transition-old(root),
+html[data-vt='reveal']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-vt='reveal']::view-transition-old(root) {
+  z-index: 1;
+}
+html[data-vt='reveal']::view-transition-new(root) {
+  z-index: 2;
+}
+::view-transition-group(purr-mascot) {
+  animation-duration: 800ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+}
+
+/* Paused when the tab is hidden (design.md §7.2). */
+html[data-hidden='true'] *,
+html[data-hidden='true'] *::before,
+html[data-hidden='true'] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Our own reduced-motion setting mirrors the media query. */
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+/* Sonner toasts, themed (design.md §6.7). */
+[data-sonner-toaster] {
+  --width: 380px;
+}
+[data-sonner-toast][data-styled='true'] {
+  background: var(--c-glass-solid);
+  color: var(--c-text);
+  border: 1px solid var(--c-glass-border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border-radius: var(--radius-card);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+[data-sonner-toast][data-styled='true'] [data-button] {
+  background: transparent;
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+@keyframes undo-bar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

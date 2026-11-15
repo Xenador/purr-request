@@ -1,0 +1,38 @@
+# Render Blueprint — one always-on web service that serves the API *and* the
+# built web app from the same origin (docs/DEPLOY.md). Database: MongoDB Atlas.
+services:
+  - type: web
+    name: purr-request
+    runtime: node
+    region: singapore # closest Render region to Delhi
+    plan: starter # smallest PAID always-on plan (Q8). The free plan sleeps → 30–60 s cold logins.
+    # NODE_ENV=development for the install only, so dev deps (tsc, vite) are present for the build.
+    buildCommand: corepack enable && NODE_ENV=development pnpm install --frozen-lockfile && pnpm build
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.22.2
+      - key: MONGODB_URI
+        sync: false # paste your Atlas connection string in the dashboard
+      - key: JWT_SECRET
+        generateValue: true # random secret; rotating it logs everyone out
+      - key: COOKIE_NAME
+        value: purr_session
+      - key: SESSION_DAYS
+        value: '30'
+      - key: TRUST_PROXY
+        value: '1'
+      - key: LOG_LEVEL
+        value: info
+      # Build-time (web)
+      - key: VITE_ENABLE_DEV_TOOLS
+        value: 'false'
+      - key: VITE_WALLPAPER_BASE_URL
+        value: /wallpapers
+      # Don't download the 780 MB test MongoDB binary during the production build.
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: '1'
