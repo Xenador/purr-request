@@ -2,6 +2,7 @@ import { Lock } from 'lucide-react';
 import type { Partner } from '@purr/shared';
 import { useUiStore } from '../../stores/uiStore';
 import { Mascot } from '../mascot/Mascot';
+import { PartnerFocusChip } from '../focus/PartnerFocusChip';
 import { EmptyState } from '../tasks/EmptyState';
 import { isEmptyFilter } from '../tasks/filter';
 import { usePartnerTasks, useSections } from '../tasks/hooks';
@@ -32,6 +33,7 @@ export function PartnerView({ partner }: { partner: Partner }) {
             {partner.displayName}&apos;s desk
           </span>
         </p>
+        <PartnerFocusChip partner={partner} />
       </div>
       <SearchBar />
       <div className="scroll-area -mx-2 min-h-0 flex-1 px-2 pt-2">

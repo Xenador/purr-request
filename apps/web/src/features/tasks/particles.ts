@@ -76,3 +76,28 @@ export async function celebrateBurst() {
     ...(pawShape ? { shapes: [pawShape] } : {}),
   });
 }
+
+/** Party paper raining down from the top edge (focus session completed, FOCUS-03). */
+export async function partyRain(waves = 3) {
+  const f = await getFire();
+  const colors = themeColors();
+  for (let i = 0; i < waves; i++) {
+    setTimeout(() => {
+      for (const x of [0.15, 0.5, 0.85]) {
+        void f({
+          particleCount: 28,
+          angle: 270,
+          spread: 100,
+          startVelocity: 12,
+          gravity: 0.55,
+          drift: (Math.random() - 0.5) * 0.8,
+          ticks: 320,
+          scalar: 1.05,
+          origin: { x: x + (Math.random() - 0.5) * 0.1, y: -0.05 },
+          colors,
+          ...(pawShape ? { shapes: [pawShape, 'square', 'circle'] } : {}),
+        });
+      }
+    }, i * 350);
+  }
+}

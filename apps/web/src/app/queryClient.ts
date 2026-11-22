@@ -4,6 +4,8 @@ import type { PersistedClient } from '@tanstack/react-query-persist-client';
 import { del, get, set } from 'idb-keyval';
 import { registerTaskMutations, keyFor } from '../features/tasks/mutations';
 import { registerPrefsMutation } from '../features/theme/prefs';
+import { focusKeyFor, registerFocusMutations } from '../features/focus/mutations';
+import type { FocusVars } from '../features/focus/cache';
 import type { TaskMutationVars } from '../features/tasks/cache';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -26,6 +28,7 @@ export const queryClient = new QueryClient({
 
 registerTaskMutations(queryClient);
 registerPrefsMutation(queryClient);
+registerFocusMutations(queryClient);
 
 /** Run an own-task mutation (optimistic, queued, retried) from anywhere. */
 export function runTask(v: TaskMutationVars): Promise<unknown> {
@@ -38,6 +41,19 @@ export function runTask(v: TaskMutationVars): Promise<unknown> {
     unknown
   >;
   return mutation.execute(v).catch(() => undefined); // failures are reported via onError
+}
+
+/** Run a focus mutation (optimistic, queued in FOCUS_SCOPE, retried) from anywhere. */
+export function runFocus(v: FocusVars): Promise<unknown> {
+  const mutation = queryClient
+    .getMutationCache()
+    .build(queryClient, { mutationKey: focusKeyFor(v) }) as Mutation<
+    unknown,
+    unknown,
+    FocusVars,
+    unknown
+  >;
+  return mutation.execute(v).catch(() => undefined);
 }
 
 /**
@@ -71,7 +87,7 @@ export const persistOptions = {
     // Only replayable mutations (registered defaults) — never e.g. a login in flight.
     shouldDehydrateMutation: (m: Mutation) =>
       m.state.status === 'pending' &&
-      (m.options.mutationKey?.[0] === 'tasks' || m.options.mutationKey?.[0] === 'me'),
+      ['tasks', 'me', 'focus'].includes(String(m.options.mutationKey?.[0])),
   },
 };
 

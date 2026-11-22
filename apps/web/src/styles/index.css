@@ -4,6 +4,7 @@
 @import './themes/mochi.css';
 @import './mascot.css';
 @import './wallpaper.css';
+@import './focus.css';
 
 /* Theme tokens exposed as Tailwind colors: bg-glass, text-muted, border-accent… */
 @theme inline {

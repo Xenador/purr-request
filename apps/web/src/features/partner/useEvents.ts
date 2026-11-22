@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { ServerEventSchema, type Task } from '@purr/shared';
+import { ServerEventSchema, type FocusSession, type Task } from '@purr/shared';
 import { qk } from '../../app/queryKeys';
 import { useUiStore } from '../../stores/uiStore';
 import type { Session } from '../auth/session';
 import { removeById, upsertById } from '../tasks/cache';
+import { upsertSession } from '../focus/cache';
 
 /**
  * Live partner updates over SSE (PART-02). Native EventSource auto-reconnects;
@@ -42,6 +43,12 @@ export function useEvents(enabled: boolean) {
       } else if (ev.type === 'profile.updated') {
         qc.setQueryData<Session>(qk.bootstrap, (s) =>
           s ? { ...s, partner: { ...s.partner, themeId: ev.themeId, mascot: ev.mascot } } : s,
+        );
+      } else if (ev.type === 'focus.session.upserted') {
+        qc.setQueryData<FocusSession[]>(qk.focusPartner, (l = []) => upsertSession(l, ev.session));
+      } else if (ev.type === 'focus.target.updated') {
+        qc.setQueryData<Session>(qk.bootstrap, (s) =>
+          s ? { ...s, partner: { ...s.partner, focusTargetMin: ev.targetMin } } : s,
         );
       }
     };

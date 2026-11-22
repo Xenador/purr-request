@@ -126,9 +126,17 @@ describe('other schemas', () => {
         themeId: 'void',
         mascot: 'byte',
         preferences: { sound: false, wallpaperMotion: 'auto', reducedMotion: 'system' },
+        focusTargetMin: 240,
       },
-      partner: { id: 'u2', displayName: 'User B', themeId: 'mochi', mascot: 'mochi' },
+      partner: {
+        id: 'u2',
+        displayName: 'User B',
+        themeId: 'mochi',
+        mascot: 'mochi',
+        focusTargetMin: 120,
+      },
       tasks: { mine: [task], partner: [] },
+      focus: { mine: [], partner: [] },
       serverTime: new Date().toISOString(),
     };
     expect(BootstrapSchema.parse(b)).toEqual(b);

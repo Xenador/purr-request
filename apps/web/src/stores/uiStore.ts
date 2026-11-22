@@ -17,6 +17,9 @@ interface UiState {
   syncOpen: boolean;
   logoutOpen: boolean;
   quickAddOpen: boolean; // mobile bottom sheet
+  /** Full-screen focus overlay (FOCUS-01) and which desk it shows. */
+  focusOpen: boolean;
+  focusTab: 'mine' | 'partner';
   /** Completed cards that stay in To-Do while their celebration plays. */
   lingering: Record<string, true>;
   /** Partner tasks that just changed (glow). id → timestamp */
@@ -53,6 +56,8 @@ const initial = {
   syncOpen: false,
   logoutOpen: false,
   quickAddOpen: false,
+  focusOpen: false,
+  focusTab: 'mine' as 'mine' | 'partner',
   lingering: {},
   partnerFlash: {},
   failedFlash: {},

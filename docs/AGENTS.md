@@ -38,6 +38,7 @@ A private to-do app for exactly **two people** (User A — he, User B — she). 
 | 6     | `tech-stack.md`      | Libraries, tooling, hosting, budgets                         | Everyone                     |
 | 7     | `conventions.md`     | Code style, git, testing, Definition of Done                 | Everyone                     |
 | 8     | `status.md`          | Live progress board, decisions log, open questions           | Everyone (read + **update**) |
+| —     | `focus-sessions.md`  | Focus timer: storage, state machine, totals, retention       | Backend, UI, QA (FOCUS-*)    |
 
 If two docs conflict, the order of authority is: `requirements.md` > `architecture.md` > `design.md` > everything else. Log the conflict in `status.md` → Open Questions.
 

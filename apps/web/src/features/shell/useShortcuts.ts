@@ -33,7 +33,14 @@ export function useShortcuts() {
         return;
       }
       if (isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (ui.paletteOpen || ui.settingsOpen || ui.openTaskId || ui.logoutOpen || ui.shortcutsOpen)
+      if (
+        ui.paletteOpen ||
+        ui.settingsOpen ||
+        ui.openTaskId ||
+        ui.logoutOpen ||
+        ui.shortcutsOpen ||
+        ui.focusOpen
+      )
         return;
 
       if (g) {

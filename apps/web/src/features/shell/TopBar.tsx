@@ -1,6 +1,7 @@
 import { Command, Moon, Settings, Sun } from 'lucide-react';
 import type { Me } from '@purr/shared';
 import { PawIcon } from '../../components/ui/icons';
+import { FocusButton } from '../focus/FocusButton';
 import { useUiStore } from '../../stores/uiStore';
 import { useSwitchTheme } from '../theme/useSwitchTheme';
 import { greeting } from '../theme/copy';
@@ -49,6 +50,7 @@ export function TopBar({ me }: { me: Me }) {
             <Moon size={18} aria-hidden="true" />
           )}
         </button>
+        <FocusButton />
         <button
           type="button"
           onClick={() => set({ settingsOpen: true })}

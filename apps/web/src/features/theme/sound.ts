@@ -1,7 +1,7 @@
 import { qk } from '../../app/queryKeys';
 import type { Session } from '../auth/session';
 
-export type SoundName = 'complete' | 'delete' | 'error' | 'login';
+export type SoundName = 'complete' | 'delete' | 'error' | 'login' | 'focusDone';
 type Theme = 'void' | 'mochi';
 
 /**
@@ -9,7 +9,7 @@ type Theme = 'void' | 'mochi';
  * the user turned sound on. Uses Web Audio, so it respects the system/tab mute.
  *
  * Samples: drop files at  apps/web/public/sounds/<theme>/<name>.<ext>
- *   theme = void | mochi · name = complete | delete | error | login · ext = mp3 | ogg | wav
+ *   theme = void | mochi · name = complete | delete | error | login | focusDone · ext = mp3 | ogg | wav
  * e.g. public/sounds/mochi/complete.mp3. Missing files fall back to a tiny
  * synthesized sound, so you can add them one at a time.
  */
@@ -145,7 +145,7 @@ export function preloadSounds() {
   const ac = audio();
   if (!ac) return;
   for (const theme of ['void', 'mochi'] as const) {
-    for (const name of ['complete', 'delete', 'error', 'login'] as const)
+    for (const name of ['complete', 'delete', 'error', 'login', 'focusDone'] as const)
       void loadSample(ac, theme, name);
   }
 }
@@ -165,11 +165,13 @@ const RECIPES: Record<Theme, Record<Exclude<SoundName, 'login'>, Recipe>> = {
     complete: { type: 'square', from: 2400, to: 1800, dur: 0.03, vol: 0.05 },
     delete: { type: 'triangle', from: 300, to: 120, dur: 0.12, vol: 0.08 },
     error: { type: 'sawtooth', from: 220, to: 160, dur: 0.22, vol: 0.05 },
+    focusDone: { type: 'triangle', from: 520, to: 1040, dur: 0.45, vol: 0.08 },
   },
   // bubble pop / tiny "mew"
   mochi: {
     complete: { type: 'sine', from: 600, to: 1400, dur: 0.09, vol: 0.12 },
     delete: { type: 'sine', from: 500, to: 200, dur: 0.12, vol: 0.1 },
     error: { type: 'triangle', from: 900, to: 1300, dur: 0.18, vol: 0.08 },
+    focusDone: { type: 'sine', from: 660, to: 1760, dur: 0.5, vol: 0.12 },
   },
 };

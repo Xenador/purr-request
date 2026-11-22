@@ -10,6 +10,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { authRouter } from './routes/auth.js';
 import { bootstrapRouter } from './routes/bootstrap.js';
 import { eventsRouter } from './routes/events.js';
+import { focusRouter } from './routes/focus.js';
 import { meRouter } from './routes/me.js';
 import { tasksRouter } from './routes/tasks.js';
 import { mountWeb, securityHeaders } from './web.js';
@@ -67,6 +68,7 @@ export function createApp(opts: AppOptions = {}) {
   app.use('/api/bootstrap', bootstrapRouter());
   app.use('/api/tasks', tasksRouter());
   app.use('/api/me', meRouter());
+  app.use('/api/focus', focusRouter());
   app.use('/api/events', eventsRouter(opts.sseHeartbeatMs));
 
   // Production: the same server serves the built web app (one origin).

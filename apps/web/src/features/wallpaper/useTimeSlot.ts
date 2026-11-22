@@ -17,6 +17,9 @@ if (initialOverride) useUiStore.setState({ forcedSlot: initialOverride });
 
 const useClockStore = create<{ now: number }>(() => ({ now: Date.now() }));
 
+/** Coarse app clock (<= 60 s resolution): enough for day rollovers (FOCUS-04). */
+export const useClockNow = () => useClockStore((s) => s.now);
+
 /**
  * The one slot clock (mount once, at the root). Schedules a timer for the next
  * boundary and re-checks on visibility/focus and at least every 60 s, so it

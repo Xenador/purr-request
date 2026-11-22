@@ -121,12 +121,64 @@ test.describe('core journey', () => {
     await expect(page.getByText('404 — this page got knocked off the table.')).toBeVisible();
   });
 
+  test('focus: preset → pause → resume → good job; partner sees it read-only (FOCUS-01…07)', async ({
+    page,
+    browser,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await login(page, A);
+    // After login: a fake clock during the login view transition aborts it (unrelated to focus).
+    await page.clock.install();
+
+    await page.getByRole('button', { name: 'focus', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'focus' });
+    await dialog.getByRole('radio', { name: '30 min' }).click();
+    await dialog.getByRole('button', { name: 'start focus' }).click();
+    await expect(dialog.getByRole('timer')).toHaveAttribute('aria-label', /30 minutes left/);
+    await dialog.getByRole('button', { name: 'pause', exact: true }).click();
+    await expect(dialog.getByRole('button', { name: 'resume' })).toBeVisible();
+
+    // Partner: live chip on the desk, read-only focus tab with no controls.
+    const ctxB = await browser.newContext();
+    const pageB = await ctxB.newPage();
+    await login(pageB, B);
+    await pageB
+      .getByRole('navigation', { name: 'views' })
+      .getByRole('button', { name: /User A/ })
+      .click();
+    const chip = pageB.getByRole('button', { name: /User A paused/ });
+    await expect(chip).toBeVisible({ timeout: 3_000 });
+    await chip.click();
+    const dialogB = pageB.getByRole('dialog', { name: 'focus' });
+    await expect(dialogB.getByText(/User A.s focus/)).toBeVisible();
+    await expect(
+      dialogB.getByRole('button', { name: /start focus|^pause$|^resume$|^stop$/ }),
+    ).toHaveCount(0);
+    await ctxB.close();
+
+    // Run the clock to 0:00 → completion celebration. (The fake browser clock runs ahead of the
+    // server, which clamps the completion to its own "now"; only the client behaviour is checked.)
+    await dialog.getByRole('button', { name: 'resume' }).click();
+    await page.clock.fastForward('30:05');
+    await expect(page.getByText(/good job, user a!/).first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   for (const theme of ['void', 'mochi'] as const) {
     test(`axe: no serious/critical issues — login + app (${theme})`, async ({ page }) => {
       await login(page, theme === 'void' ? A : B);
       const app = await new AxeBuilder({ page }).analyze();
       const bad = app.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       expect(bad.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      // Focus overlay (FOCUS-01) in the same theme.
+      await page.getByRole('button', { name: 'focus', exact: true }).click();
+      await expect(page.getByRole('dialog', { name: 'focus' })).toBeVisible();
+      const focus = await new AxeBuilder({ page }).analyze();
+      const badFocus = focus.violations.filter(
+        (v) => v.impact === 'serious' || v.impact === 'critical',
+      );
+      expect(badFocus.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     });
   }
 });

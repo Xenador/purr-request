@@ -1,8 +1,8 @@
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { ServerEventSchema, type ServerEvent } from '@purr/shared';
-import { app, createTask, login, resetDb } from './helpers.js';
+import { ServerEventSchema, dayKeyAt, type ServerEvent } from '@purr/shared';
+import { app, createTask, login, newId, resetDb } from './helpers.js';
 
 let server: http.Server;
 let port: number;
@@ -73,6 +73,31 @@ describe('GET /api/events', () => {
     expect(stream.events.every((e) => e.ownerId !== mine.ownerId)).toBe(true);
 
     await until(() => stream.raw().includes(': ping'));
+    stream.close();
+  });
+
+  it("streams the partner's focus sessions and target (FOCUS-07)", async () => {
+    const a = await login('a');
+    const { agent: b } = await login('b');
+    const stream = openStream(a.cookie);
+    await stream.ready;
+
+    const id = newId();
+    await b
+      .post('/api/focus/sessions')
+      .send({ id, day: dayKeyAt(Date.now()), presetMin: 50, startedAt: new Date().toISOString() })
+      .expect(201);
+    await b
+      .patch(`/api/focus/sessions/${id}`)
+      .send({ action: 'pause', at: new Date().toISOString() })
+      .expect(200);
+    await b.put('/api/focus/target').send({ targetMin: 180 }).expect(200);
+
+    await until(() => stream.events.length >= 3);
+    const [started, paused, target] = stream.events;
+    expect(started).toMatchObject({ type: 'focus.session.upserted', session: { id } });
+    expect(paused).toMatchObject({ session: { status: 'paused' } });
+    expect(target).toMatchObject({ type: 'focus.target.updated', targetMin: 180 });
     stream.close();
   });
 

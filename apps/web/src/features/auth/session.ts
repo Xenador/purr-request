@@ -10,6 +10,7 @@ import { qk } from '../../app/queryKeys';
 import { api } from '../../lib/api';
 import { storage } from '../../lib/storage';
 import { mergeServerTasks } from '../tasks/cache';
+import { mergeServerFocus } from '../focus/cache';
 
 /** What the ['bootstrap'] query holds: profiles only. Task lists live under ['tasks', …]. */
 export type Session = Pick<Bootstrap, 'me' | 'partner' | 'serverTime'>;
@@ -19,6 +20,8 @@ export function applyBootstrap(qc: QueryClient, raw: unknown): Session {
   const b = BootstrapSchema.parse(raw);
   qc.setQueryData(qk.mine, mergeServerTasks(qc, b.tasks.mine));
   qc.setQueryData(qk.partner, b.tasks.partner);
+  qc.setQueryData(qk.focusMine, mergeServerFocus(qc, b.focus.mine));
+  qc.setQueryData(qk.focusPartner, b.focus.partner);
   storage.setAuthedUser(b.me.id);
   storage.setTheme(b.me.themeId);
   return { me: b.me, partner: b.partner, serverTime: b.serverTime };

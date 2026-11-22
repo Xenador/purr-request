@@ -1,6 +1,7 @@
 import * as z from 'zod/mini';
 import { MASCOTS, THEME_IDS } from '../constants/themes.js';
 import { DISPLAY_NAME_MAX } from '../constants/limits.js';
+import { FocusTargetMinSchema } from './focus.js';
 
 export const ThemeIdSchema = z.enum(THEME_IDS);
 export const MascotSchema = z.enum(MASCOTS);
@@ -27,6 +28,7 @@ export const MeSchema = z.object({
   themeId: ThemeIdSchema,
   mascot: MascotSchema,
   preferences: PreferencesSchema,
+  focusTargetMin: FocusTargetMinSchema,
 });
 export type Me = z.infer<typeof MeSchema>;
 
@@ -35,6 +37,7 @@ export const PartnerSchema = z.object({
   displayName: z.string(),
   themeId: ThemeIdSchema,
   mascot: MascotSchema,
+  focusTargetMin: FocusTargetMinSchema,
 });
 export type Partner = z.infer<typeof PartnerSchema>;
 

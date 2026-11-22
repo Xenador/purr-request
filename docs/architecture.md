@@ -79,6 +79,7 @@ packages/shared/src/
 | `mascot`                 | `'byte' \| 'mochi'`                                                                              | defaults from theme                                       |
 | `preferences`            | `{ sound: boolean, wallpaperMotion: 'auto'\|'on'\|'off', reducedMotion: 'system'\|'on'\|'off' }` |                                                           |
 | `sessionVersion`         | number                                                                                           | increment to revoke all sessions                          |
+| `focusTargetMin`         | number                                                                                           | daily focus target, 15–960, default 240 (FOCUS-05)        |
 | `createdAt`, `updatedAt` | Date                                                                                             | timestamps                                                |
 
 Indexes: `{ username: 1 }` unique. Exactly 2 documents, created by `pnpm seed:users`.
@@ -103,6 +104,10 @@ Indexes: `{ username: 1 }` unique. Exactly 2 documents, created by `pnpm seed:us
 | `createdAt`, `updatedAt` | Date                                       | `updatedAt` used for last-write-wins                                                                                         |
 
 Indexes: `{ ownerId: 1, deletedAt: 1, status: 1, order: 1 }`. A TTL or cleanup job purging `deletedAt` older than 30 days is a Could.
+
+### 3.3 `focussessions` (FOCUS-*)
+
+One document per focus session: `_id` (client UUIDv7), `ownerId`, `day` (IST `YYYY-MM-DD` of the start), `presetMin` (30 | 50 | 120), `startedAt`, `pausedAt`, `pausedMs`, `endedAt`, `status` (`running | paused | completed | stopped`), `expireAt`, timestamps. Indexes: `{ ownerId: 1, day: 1 }` and the **TTL index** `{ expireAt: 1 }, { expireAfterSeconds: 0 }`, which keeps only the last 7 days (D-032). Full model, formulas and retention maths: `focus-sessions.md`.
 
 ## 4. Auth & security
 
@@ -133,19 +138,22 @@ Codes: `VALIDATION_ERROR` 400 · `UNAUTHENTICATED` 401 · `FORBIDDEN` 403 · `NO
 
 ### 5.2 Endpoints
 
-| Method   | Path                 | Body                                     | Success                                                              | Notes                                                                          |
-| -------- | -------------------- | ---------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `POST`   | `/auth/login`        | `{ username, password }`                 | `200 Bootstrap` + Set-Cookie                                         | One round trip delivers everything (AUTH-01 AC5)                               |
-| `POST`   | `/auth/logout`       | —                                        | `204`                                                                | Clears cookie                                                                  |
-| `GET`    | `/auth/users`        | —                                        | `200 [{ username, displayName, themeId, mascot }]`                   | Public. Powers the cat picker. Remove if Open Question Q3 = "type username"    |
-| `GET`    | `/bootstrap`         | —                                        | `200 Bootstrap`                                                      | Background revalidation on app open                                            |
-| `POST`   | `/tasks`             | `TaskCreate` (includes client `id`)      | `201 Task`, or `200 Task` if the same id already exists (idempotent) |                                                                                |
-| `PATCH`  | `/tasks/:id`         | `TaskPatch` (partial) + `baseUpdatedAt?` | `200 Task`                                                           | Last-write-wins; `baseUpdatedAt` reserved for future conflict UI               |
-| `DELETE` | `/tasks/:id`         | —                                        | `200 { id, deletedAt }`                                              | Soft delete                                                                    |
-| `POST`   | `/tasks/:id/restore` | —                                        | `200 Task`                                                           | Undo                                                                           |
-| `POST`   | `/tasks/:id/boop`    | —                                        | `200 { boops }`                                                      | Could; only on the partner's done tasks. **Not implemented in v1** (Q6, D-017) |
-| `PATCH`  | `/me/preferences`    | `{ themeId?, preferences? }`             | `200 Me`                                                             |                                                                                |
-| `GET`    | `/events`            | —                                        | `text/event-stream`                                                  | SSE, see §7                                                                    |
+| Method   | Path                  | Body                                            | Success                                                              | Notes                                                                          |
+| -------- | --------------------- | ----------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `POST`   | `/auth/login`         | `{ username, password }`                        | `200 Bootstrap` + Set-Cookie                                         | One round trip delivers everything (AUTH-01 AC5)                               |
+| `POST`   | `/auth/logout`        | —                                               | `204`                                                                | Clears cookie                                                                  |
+| `GET`    | `/auth/users`         | —                                               | `200 [{ username, displayName, themeId, mascot }]`                   | Public. Powers the cat picker. Remove if Open Question Q3 = "type username"    |
+| `GET`    | `/bootstrap`          | —                                               | `200 Bootstrap`                                                      | Background revalidation on app open                                            |
+| `POST`   | `/tasks`              | `TaskCreate` (includes client `id`)             | `201 Task`, or `200 Task` if the same id already exists (idempotent) |                                                                                |
+| `PATCH`  | `/tasks/:id`          | `TaskPatch` (partial) + `baseUpdatedAt?`        | `200 Task`                                                           | Last-write-wins; `baseUpdatedAt` reserved for future conflict UI               |
+| `DELETE` | `/tasks/:id`          | —                                               | `200 { id, deletedAt }`                                              | Soft delete                                                                    |
+| `POST`   | `/tasks/:id/restore`  | —                                               | `200 Task`                                                           | Undo                                                                           |
+| `POST`   | `/tasks/:id/boop`     | —                                               | `200 { boops }`                                                      | Could; only on the partner's done tasks. **Not implemented in v1** (Q6, D-017) |
+| `PATCH`  | `/me/preferences`     | `{ themeId?, preferences? }`                    | `200 Me`                                                             |                                                                                |
+| `POST`   | `/focus/sessions`     | `FocusStart { id, day, presetMin, startedAt }`  | `201 FocusSession`, or `200` if the id exists (idempotent)           | Stops any other active session at `startedAt` (focus-sessions.md §3)           |
+| `PATCH`  | `/focus/sessions/:id` | `{ action: pause\|resume\|stop\|complete, at }` | `200 FocusSession`; `409` on an invalid transition                   | Replays are no-ops; `at` clamped to `[last transition, now]`                   |
+| `PUT`    | `/focus/target`       | `{ targetMin }`                                 | `200 Me`                                                             | Emits `focus.target.updated`                                                   |
+| `GET`    | `/events`             | —                                               | `text/event-stream`                                                  | SSE, see §7                                                                    |
 
 **Reorder** is just `PATCH /tasks/:id { order }` with a new fractional key computed on the client from its neighbours.
 
@@ -160,9 +168,17 @@ type Bootstrap = {
     themeId: ThemeId;
     mascot: Mascot;
     preferences: Preferences;
+    focusTargetMin: number;
   };
-  partner: { id: string; displayName: string; themeId: ThemeId; mascot: Mascot };
+  partner: {
+    id: string;
+    displayName: string;
+    themeId: ThemeId;
+    mascot: Mascot;
+    focusTargetMin: number;
+  };
   tasks: { mine: Task[]; partner: Task[] }; // excludes soft-deleted
+  focus: { mine: FocusSession[]; partner: FocusSession[] }; // last 7 IST days
   serverTime: string; // ISO, for clock-skew sanity
 };
 ```
@@ -243,6 +259,7 @@ Rules:
 
 - `GET /api/events` (authenticated) opens SSE. Headers: `Content-Type: text/event-stream`, `Cache-Control: no-cache`, `Connection: keep-alive`, `X-Accel-Buffering: no`. **No compression on this route.**
 - An in-process `EventEmitter` bus: after any successful task mutation, emit `{ type: 'task.upserted' | 'task.deleted', ownerId, task | id }`. After `PATCH /me/preferences` changes `themeId`, emit `{ type: 'profile.updated', ownerId, themeId, mascot }` so the partner view re-themes live (D-016). The SSE handler forwards events whose `ownerId` is the **partner** of the connected user.
+- Focus sessions emit `{ type: 'focus.session.upserted', ownerId, session }` and `{ type: 'focus.target.updated', ownerId, targetMin }` (focus-sessions.md §7). The partner's flip clock ticks locally from the session timestamps, so there's no per-second traffic.
 - Event shapes are `ServerEventSchema` in `packages/shared/src/schemas/events.ts` (a discriminated union on `type`), sent as one JSON `data:` line per event and validated on the client.
 - Heartbeat comment `: ping` every 25 s. The client uses the native `EventSource` (auto-reconnect). On every re-`open` it revalidates `['bootstrap']` once, which refreshes both task lists and the partner profile; there's no partner-only endpoint.
 - The client applies events with `setQueryData(['tasks','partner'], …)`, so no refetch.

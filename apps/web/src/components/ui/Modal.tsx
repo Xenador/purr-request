@@ -10,7 +10,7 @@ import {
 } from '../../motion/variants';
 import { useMotionPrefs } from '../../motion/useMotionPrefs';
 
-type Kind = 'center' | 'side' | 'bottom';
+type Kind = 'center' | 'side' | 'bottom' | 'full';
 
 interface Props {
   open: boolean;
@@ -87,7 +87,9 @@ export function Modal({
       ? 'items-stretch justify-end md:p-3'
       : kind === 'bottom'
         ? 'items-end justify-center'
-        : 'items-start justify-center pt-[12vh] px-4';
+        : kind === 'full'
+          ? 'items-stretch justify-stretch'
+          : 'items-start justify-center pt-[12vh] px-4';
 
   return createPortal(
     <AnimatePresence>

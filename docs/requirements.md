@@ -235,6 +235,46 @@ _As a user, I want to log in quickly so I can get to my tasks._
 
 - **AC1** Typing `meow` in the palette, the Konami code and completing 10 tasks in one day each trigger a small hidden animation. Easter eggs never block interaction.
 
+### 4.7 Focus sessions — `FOCUS`
+
+Design and storage: `focus-sessions.md`.
+
+**FOCUS-01 · Focus timer · Should**
+
+- **AC1** A Timer button next to Settings opens a full-screen focus overlay with an animated flip clock.
+- **AC2** I can start a **30, 50 or 120 minute** session. The clock counts down and flips each second. Only one session runs at a time.
+- **AC3** While a session runs, the top-bar button shows the live countdown. Closing the overlay does not stop the session.
+
+**FOCUS-02 · Pause, resume, stop · Should**
+
+- **AC1** I can pause and resume a session; paused time does not count. I can stop early, and the minutes already focused still count toward today.
+
+**FOCUS-03 · Completion celebration · Should**
+
+- **AC1** When a session reaches 0:00, the app says "good job" with falling party paper (and the chime when sound is on), even if the overlay is closed. A session that ended while the app was closed completes silently.
+
+**FOCUS-04 · Daily total & 7-day calendar · Should**
+
+- **AC1** The overlay shows today's focused time and resets to 0 at midnight (IST).
+- **AC2** A calendar shows the last 7 days (oldest → today), each with its total against the target, plus the 7-day total.
+
+**FOCUS-05 · Daily target · Should**
+
+- **AC1** I can set a daily target in hours (0.25–16 h, default 4 h). The calendar and today's progress bar measure against it.
+
+**FOCUS-06 · 7-day retention · Must (if FOCUS ships)**
+
+- **AC1** Only the last 7 days are kept. A day's sessions are deleted automatically once it becomes the 8th day back (MongoDB TTL index, D-032).
+
+**FOCUS-07 · Partner sees focus read-only · Should**
+
+- **AC1** My partner sees my live clock, today vs my target, my 7-day calendar and totals in a read-only tab with no controls, updated live over SSE.
+- **AC2** While I'm focusing, my partner's view of my desk shows a chip ("focusing · 32:10 left") that opens that tab.
+
+**FOCUS-08 · Optimistic & offline · Must (if FOCUS ships)**
+
+- **AC1** Start, pause, resume, stop and target changes show instantly with no loader, queue offline (surviving reload) and roll back with a retry toast on failure.
+
 ---
 
 ## 5. Non-functional requirements

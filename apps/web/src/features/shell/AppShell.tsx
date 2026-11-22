@@ -14,6 +14,7 @@ import { StatusBar } from './StatusBar';
 import { TopBar } from './TopBar';
 import { ViewRail } from './ViewRail';
 import { LogoutDialog } from './LogoutDialog';
+import { useFocusCompletion } from '../focus/useFocusCompletion';
 
 // Lazy: partner view, settings, palette and shortcut sheet (conventions.md §3).
 const PartnerView = lazy(() =>
@@ -28,11 +29,17 @@ const CommandPalette = lazy(() =>
 const ShortcutSheet = lazy(() =>
   import('./ShortcutSheet').then((m) => ({ default: m.ShortcutSheet })),
 );
+const FocusSheet = lazy(() =>
+  import('../focus/FocusSheet').then((m) => ({ default: m.FocusSheet })),
+);
 
 // Warm the partner chunk right after the shell paints so switching is instant (PART-01 AC4).
 if (typeof window !== 'undefined') {
   const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 300));
-  idle(() => void import('../partner/PartnerView'));
+  idle(() => {
+    void import('../partner/PartnerView');
+    void import('../focus/FocusSheet');
+  });
 }
 
 export function AppShell({ session }: { session: Session }) {
@@ -41,6 +48,8 @@ export function AppShell({ session }: { session: Session }) {
   const paletteOpen = useUiStore((s) => s.paletteOpen);
   const settingsOpen = useUiStore((s) => s.settingsOpen);
   const shortcutsOpen = useUiStore((s) => s.shortcutsOpen);
+  const focusOpen = useUiStore((s) => s.focusOpen);
+  useFocusCompletion();
   const { reduced } = useMotionPrefs();
   const { me, partner } = session;
 
@@ -108,6 +117,7 @@ export function AppShell({ session }: { session: Session }) {
         {paletteOpen && <CommandPalette />}
         {settingsOpen && <SettingsSheet />}
         {shortcutsOpen && <ShortcutSheet />}
+        {focusOpen && <FocusSheet />}
       </Suspense>
     </div>
   );

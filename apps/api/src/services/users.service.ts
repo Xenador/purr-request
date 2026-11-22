@@ -1,4 +1,5 @@
 import {
+  FOCUS_TARGET_DEFAULT_MIN,
   PreferencesSchema,
   type Me,
   type Partner,
@@ -46,6 +47,7 @@ export function toMe(u: CachedUser): Me {
     themeId: u.themeId as ThemeId,
     mascot: u.mascot,
     preferences: PreferencesSchema.parse(u.preferences ?? {}),
+    focusTargetMin: u.focusTargetMin ?? FOCUS_TARGET_DEFAULT_MIN,
   };
 }
 
@@ -55,6 +57,7 @@ export function toPartner(u: CachedUser): Partner {
     displayName: u.displayName,
     themeId: u.themeId as ThemeId,
     mascot: u.mascot,
+    focusTargetMin: u.focusTargetMin ?? FOCUS_TARGET_DEFAULT_MIN,
   };
 }
 
@@ -79,6 +82,17 @@ export async function updatePreferences(userId: string, patch: PreferencesPatch)
   const user = await UserModel.findByIdAndUpdate(
     userId,
     { $set: set },
+    { returnDocument: 'after' },
+  ).lean<CachedUser>();
+  if (!user) throw notFound('user');
+  cache.set(userId, { user, at: Date.now() });
+  return toMe(user);
+}
+
+export async function setFocusTarget(userId: string, targetMin: number): Promise<Me> {
+  const user = await UserModel.findByIdAndUpdate(
+    userId,
+    { $set: { focusTargetMin: targetMin } },
     { returnDocument: 'after' },
   ).lean<CachedUser>();
   if (!user) throw notFound('user');

@@ -2,6 +2,7 @@ import request from 'supertest';
 import { v7 as uuidv7 } from 'uuid';
 import type { Bootstrap, Task } from '@purr/shared';
 import { createApp } from '../src/app.js';
+import { FocusSessionModel } from '../src/db/models/focusSession.js';
 import { TaskModel } from '../src/db/models/task.js';
 import { UserModel } from '../src/db/models/user.js';
 import { hashPassword } from '../src/services/auth.service.js';
@@ -27,7 +28,11 @@ export const USERS = {
 } as const;
 
 export async function resetDb() {
-  await Promise.all([UserModel.deleteMany({}), TaskModel.deleteMany({})]);
+  await Promise.all([
+    UserModel.deleteMany({}),
+    TaskModel.deleteMany({}),
+    FocusSessionModel.deleteMany({}),
+  ]);
   clearUserCache();
   for (const u of Object.values(USERS)) {
     const { password, ...rest } = u;
