@@ -5,7 +5,7 @@ services:
     name: purr-request
     runtime: node
     region: singapore # closest Render region to Delhi
-    plan: starter # smallest PAID always-on plan (Q8). The free plan sleeps → 30–60 s cold logins.
+    plan: free # D-033: free for now. It sleeps after 15 min idle → first login 30–60 s. Upgrade: plan: starter
     # NODE_ENV=development for the install only, so dev deps (tsc, vite) are present for the build.
     buildCommand: corepack enable && NODE_ENV=development pnpm install --frozen-lockfile && pnpm build
     startCommand: node apps/api/dist/server.js

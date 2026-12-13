@@ -2,12 +2,12 @@
 
 **Shape:** one always-on **Render** web service (Singapore) runs the API _and_ serves the built web app from the same origin, plus a free **MongoDB Atlas M0** cluster (Mumbai). One origin means a first-party cookie, no CORS, and SSE works without a proxy (architecture.md §1). Wallpapers and sounds ship inside the web build.
 
-| Piece     | Service                                                | Cost          |
-| --------- | ------------------------------------------------------ | ------------- |
-| Database  | MongoDB Atlas **M0** (AWS Mumbai, `ap-south-1`)        | Free (512 MB) |
-| API + web | Render web service, **Starter** (always on), Singapore | ~US$7/month   |
+| Piece     | Service                                                    | Cost          |
+| --------- | ---------------------------------------------------------- | ------------- |
+| Database  | MongoDB Atlas **M0** (AWS Mumbai, `ap-south-1`)            | Free (512 MB) |
+| API + web | Render web service, **Free** (sleeps when idle), Singapore | Free          |
 
-> Render's **free** plan sleeps after 15 min idle, and the first login after that takes 30–60 s. That breaks the 1 s login budget, which is why tech-stack.md asks for an always-on instance. You _can_ start on Free to try things out: pick it in step 3.
+> We run on Render's **Free** plan for now (D-033). It sleeps after 15 min idle, and the first login after that takes 30–60 s, which misses the 1 s login budget. To remove the wait, switch the service to **Starter** (always on, ~US$7/month) in the Render dashboard, or set `plan: starter` in `render.yaml`. No code changes are needed.
 
 ---
 
@@ -41,7 +41,7 @@ Render deploys from a Git repo. Commit the project and push it to a **private** 
 
 If you'd rather click through manually (**New → Web Service**), use the same values as `render.yaml`:
 
-- **Region:** Singapore. **Instance type:** Starter.
+- **Region:** Singapore. **Instance type:** Free (or Starter to avoid the sleep).
 - **Build command:** `corepack enable && NODE_ENV=development pnpm install --frozen-lockfile && pnpm build`
 - **Start command:** `node apps/api/dist/server.js`
 - **Health check path:** `/api/health`
